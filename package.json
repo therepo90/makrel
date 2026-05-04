@@ -6,10 +6,20 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prebuild": "npm run git-info && npm run copy-git-version",
     "build": "ng build",
+    "git-info": "node -e \"require('fs').writeFileSync('.git-version', Math.random().toString(36).substring(2, 10))\"",
+    "postbuild": "mkdir -p releases && cd www && zip -r ../releases/www.zip . && cd ..",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "deploy:pages": "ng deploy --base-href=/shelter/",
+    "ionserve": "ionic serve",
+    "ion:build:web": "ionic build",
+    "mobiledep": "npm run prebuild && ionic build && npm run postbuild && ionic cap copy && ionic cap sync && ionic cap open android",
+    "deploy": "npm run mobiledep && git add . && git commit -m \"rls\" --allow-empty && git push -u && ng deploy --base-href=/",
+    "deploy-apk": "git add releases && git commit -m \"releases-app\" --allow-empty && git push -u",
+    "copy-git-version": "node copy-git-version.js"
   },
   "private": true,
   "dependencies": {
@@ -21,6 +31,7 @@
     "@angular/platform-browser": "^20.0.0",
     "@angular/platform-browser-dynamic": "^20.0.0",
     "@angular/router": "^20.0.0",
+    "@capacitor/android": "^8.3.1",
     "@capacitor/app": "8.1.0",
     "@capacitor/core": "8.3.1",
     "@capacitor/haptics": "8.0.2",
