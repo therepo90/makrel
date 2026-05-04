@@ -1,0 +1,7 @@
+{
+  "name": "makrel",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
