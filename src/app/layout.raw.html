@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giełdowa Rafa - Ścieżka</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', 'Roboto', sans-serif;
+    }
+
+    :root {
+      --text-dark: #075985;
+      --text-deep: #092B4F;
+      --header-blue: #86DBFD;
+    }
+
+    body {
+      background-color: #1a1a1a;
+      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+    }
+
+    /* RAMKA SMARTFONA */
+    .app-frame {
+      width: 375px; height: 812px;
+      background-color: #fff;
+      border-radius: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+    }
+
+    /* NAGŁÓWEK */
+    .header {
+      width: 100%; height: 90px;
+      background-color: var(--header-blue);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 20px; z-index: 10;
+    }
+
+    .header-profile { display: flex; align-items: center; gap: 12px; }
+
+    /* TWÓJ PLIK: ryba_5.png */
+    .avatar-img {
+      width: 55px; height: 55px;
+      border-radius: 50%;
+      border: 3px solid white;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .header-welcome h2 { font-size: 11px; color: var(--text-dark); text-transform: uppercase; }
+    .header-welcome h1 { font-size: 15px; color: var(--text-deep); font-weight: 800; }
+
+    /* TREŚĆ - TŁO: background.png */
+    .main-content {
+      flex: 1; overflow-y: scroll; position: relative;
+      /* Ścieżka do Twojego tła */
+      background-image: url('assets/images/background.png');
+      background-size: cover;
+      background-position: top center;
+      scrollbar-width: none;
+    }
+    .main-content::-webkit-scrollbar { display: none; }
+
+    /* KONTENER ELEMENTÓW NA ŚCIEŻCE */
+    .path-steps-container {
+      position: relative; width: 100%; height: 1000px; /* Długość przewijania */
+    }
+
+    /* STYL KROKU */
+    .step {
+      position: absolute; display: flex; flex-direction: column;
+      align-items: center; cursor: pointer;
+    }
+
+    /* TWOJE WYCIĘTE IKONY */
+    .step-img {
+      width: 85px; height: 85px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+    }
+
+    .step-labels {
+      margin-top: 5px; background: rgba(255, 255, 255, 0.9);
+      padding: 4px 14px; border-radius: 20px; text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .step-labels h3 { font-size: 11px; font-weight: 800; color: var(--text-deep); }
+
+    /* POZYCJONOWANIE (Dostosuj do zakrętów na background.png) */
+    .step-1 { bottom: 100px; left: 60px; }
+    .step-2 { bottom: 320px; right: 50px; }
+    .step-3 { bottom: 550px; left: 80px; }
+    .step-4 { bottom: 780px; right: 70px; }
+
+    /* DEKORACJA: wodorosty.png */
+    .deco-seaweed {
+      position: absolute; width: 50px; opacity: 0.8; z-index: 1;
+    }
+
+    /* ANIMACJA AKTYWNEGO ELEMENTU */
+    .active .step-img { animation: pulse 2s infinite ease-in-out; }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* DOLNA NAWIGACJA */
+    .navbar {
+      width: 100%; height: 75px; background: white;
+      display: flex; justify-content: space-around; align-items: center;
+      border-top: 1px solid #eee; z-index: 20;
+    }
+    .nav-item { text-decoration: none; font-size: 10px; color: #888; text-align: center; flex: 1; }
+    .nav-item.active { color: #1C8CBF; font-weight: bold; }
+    .nav-icon { font-size: 22px; display: block; margin-bottom: 2px; }
+
+  </style>
+</head>
+<body>
+
+<div class="app-frame">
+
+  <!-- NAGŁÓWEK Z AVATAREM -->
+  <header class="header">
+    <div class="header-profile">
+      <img src="assets/images/ryba_5.png" class="avatar-img" alt="Gracz">
+      <div class="header-welcome">
+        <h2>Twój postęp</h2>
+        <h1>MAREK_REKIN</h1>
+      </div>
+    </div>
+    <div style="background: rgba(255,255,255,0.9); padding: 6px 15px; border-radius: 20px; font-weight: 900; color: #075985;">
+      💎 1,250
+    </div>
+  </header>
+
+  <!-- MAPA GRY PRZEWIJANA W PIONIE -->
+  <main class="main-content">
+
+    <div class="path-steps-container">
+
+      <!-- DODATKOWE DEKORACJE Z TWOICH PLIKÓW -->
+      <img src="assets/images/wodorosty.png" class="deco-seaweed" style="bottom: 180px; left: 10px;">
+      <img src="assets/images/wodorosty.png" class="deco-seaweed" style="bottom: 450px; right: 15px; transform: scaleX(-1);">
+
+      <!-- KROK 1: skrzynka.png -->
+      <div class="step step-1">
+        <img src="assets/images/skrzynka.png" class="step-img" alt="Poziom 1">
+        <div class="step-labels">
+          <h3>START</h3>
+        </div>
+      </div>
+
+      <!-- KROK 2: ryby.png (AKTYWNY - PULSUJE) -->
+      <div class="step step-2 active">
+        <img src="assets/images/ryby.png" class="step-img" alt="Poziom 2">
+        <div class="step-labels">
+          <h3>ŁAWICA</h3>
+        </div>
+      </div>
+
+      <!-- KROK 3: klodka.png -->
+      <div class="step step-3" style="opacity: 0.8;">
+        <img src="assets/images/klodka.png" class="step-img" alt="Zablokowane">
+        <div class="step-labels">
+          <h3>GŁĘBIA</h3>
+        </div>
+      </div>
+
+      <!-- KROK 4: klodka.png -->
+      <div class="step step-4" style="opacity: 0.8;">
+        <img src="assets/images/klodka.png" class="step-img" alt="Zablokowane">
+        <div class="step-labels">
+          <h3>RAFA PRO</h3>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MENU DOLNE -->
+  <nav class="navbar">
+    <a href="#" class="nav-item active"><span class="nav-icon">🗺️</span>Mapa</a>
+    <a href="#" class="nav-item"><span class="nav-icon">📊</span>Giełda</a>
+    <a href="#" class="nav-item"><span class="nav-icon">🏆</span>Ranking</a>
+    <a href="#" class="nav-item"><span class="nav-icon">👤</span>Profil</a>
+  </nav>
+
+</div>
+
+</body>
+</html>

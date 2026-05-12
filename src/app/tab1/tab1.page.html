@@ -1,17 +1,57 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+<!-- NAGŁÓWEK Z AVATAREM -->
+<ion-header class="header">
+  <ion-toolbar class="custom-toolbar">
+    <div class="header-profile">
+      <img src="assets/images/makrel.png" class="avatar-img" alt="Gracz">
+      <div class="header-welcome">
+        <h2>Twój postęp</h2>
+        <h1>REKIN</h1>
+      </div>
+    </div>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<!-- MAPA GRY PRZEWIJANA W PIONIE -->
+<ion-content [fullscreen]="true" class="main-content">
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div class="path-steps-container">
+
+    <!-- DODATKOWE DEKORACJE -->
+    <img src="assets/images/rosliny.png" class="deco-seaweed" style="bottom: 180px; left: 10px;" alt="Rośliny morskie">
+    <img src="assets/images/rosliny.png" class="deco-seaweed" style="bottom: 450px; right: 15px; transform: scaleX(-1);" alt="Rośliny morskie">
+
+    <!-- KROK 1: skrzynka -->
+    <div class="step step-1">
+      <img src="assets/images/treasure.png" class="step-img" alt="Poziom 1">
+      <div class="step-labels">
+        <h3>START</h3>
+      </div>
+    </div>
+
+    <!-- KROK 2: ryby (AKTYWNY - PULSUJE) -->
+    <div class="step step-2 active">
+      <img src="assets/images/fishes.png" class="step-img" alt="Poziom 2">
+      <div class="step-labels">
+        <h3>ŁAWICA</h3>
+      </div>
+    </div>
+
+    <!-- KROK 3: skarb -->
+    <div class="step step-3" style="opacity: 0.8;">
+      <img src="assets/images/treasure.png" class="step-img" alt="Zablokowane">
+      <div class="step-labels">
+        <h3>GŁĘBIA</h3>
+      </div>
+    </div>
+
+    <!-- KROK 4: zamknięte -->
+    <div class="step step-4" style="opacity: 0.8;">
+      <img src="assets/images/closed.png" class="step-img" alt="Zablokowane">
+      <div class="step-labels">
+        <h3>RAFA PRO</h3>
+      </div>
+    </div>
+
+  </div>
+
 </ion-content>
