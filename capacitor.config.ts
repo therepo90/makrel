@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'makrel',
+  appId: 'com.repogamesstudio.makrel',
+  appName: 'Makrel giełdowy',
   webDir: 'www'
 };
 
