@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { IonHeader, IonToolbar, IonContent } from '@ionic/angular/standalone';
 
 @Component({
@@ -8,5 +9,9 @@ import { IonHeader, IonToolbar, IonContent } from '@ionic/angular/standalone';
   imports: [IonHeader, IonToolbar, IonContent],
 })
 export class Tab1Page {
-  constructor() {}
+  private router = inject(Router);
+
+  goToLevel(levelNumber: number) {
+    this.router.navigate(['/level'], { queryParams: { level: levelNumber } });
+  }
 }

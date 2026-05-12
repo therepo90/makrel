@@ -11,44 +11,36 @@
   </ion-toolbar>
 </ion-header>
 
-<!-- MAPA GRY PRZEWIJANA W PIONIE -->
+<!-- MAPA GRY -->
 <ion-content [fullscreen]="true" class="main-content">
 
   <div class="path-steps-container">
 
     <!-- DODATKOWE DEKORACJE -->
-    <img src="assets/images/rosliny.png" class="deco-seaweed" style="bottom: 180px; left: 10px;" alt="Rośliny morskie">
-    <img src="assets/images/rosliny.png" class="deco-seaweed" style="bottom: 450px; right: 15px; transform: scaleX(-1);" alt="Rośliny morskie">
+    <img src="assets/images/rosliny.png" class="deco-seaweed deco-left" alt="Rośliny morskie">
+    <img src="assets/images/rosliny.png" class="deco-seaweed deco-right" alt="Rośliny morskie">
 
-    <!-- KROK 1: skrzynka -->
-    <div class="step step-1">
+    <!-- KROK 1: START (AKTYWNY - PULSUJE) -->
+    <div class="step step-1 active" (click)="goToLevel(1)">
       <img src="assets/images/treasure.png" class="step-img" alt="Poziom 1">
       <div class="step-labels">
         <h3>START</h3>
       </div>
     </div>
 
-    <!-- KROK 2: ryby (AKTYWNY - PULSUJE) -->
-    <div class="step step-2 active">
+    <!-- KROK 2: ŁAWICA -->
+    <div class="step step-2" (click)="goToLevel(2)">
       <img src="assets/images/fishes.png" class="step-img" alt="Poziom 2">
       <div class="step-labels">
         <h3>ŁAWICA</h3>
       </div>
     </div>
 
-    <!-- KROK 3: skarb -->
-    <div class="step step-3" style="opacity: 0.8;">
-      <img src="assets/images/treasure.png" class="step-img" alt="Zablokowane">
-      <div class="step-labels">
-        <h3>GŁĘBIA</h3>
-      </div>
-    </div>
-
-    <!-- KROK 4: zamknięte -->
-    <div class="step step-4" style="opacity: 0.8;">
+    <!-- KROK 3: ZABLOKOWANE -->
+    <div class="step step-3" style="opacity: 0.6;" (click)="goToLevel(3)">
       <img src="assets/images/closed.png" class="step-img" alt="Zablokowane">
       <div class="step-labels">
-        <h3>RAFA PRO</h3>
+        <h3>GŁĘBIA</h3>
       </div>
     </div>
 
