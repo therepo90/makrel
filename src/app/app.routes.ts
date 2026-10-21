@@ -6,7 +6,7 @@ export const routes: Routes = [
     loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
   },
   {
-    path: 'level',
-    loadComponent: () => import('./level/level.page').then((m) => m.LevelPage),
+    path: 'company/:ticker',
+    loadComponent: () => import('./company/company.page').then((m) => m.CompanyPage),
   },
 ];

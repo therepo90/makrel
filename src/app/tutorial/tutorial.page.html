@@ -1,0 +1,162 @@
+<ion-header>
+  <ion-toolbar class="mk-toolbar">
+    <div class="top">
+      <span class="title">Jak grać</span>
+      <div class="progress"><div class="fill" [style.width.%]="progressPct()"></div></div>
+      <span class="count">{{ index() + 1 }}/{{ steps.length }}</span>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="lesson">
+
+    @switch (step()) {
+      @case ('welcome') {
+        <div class="hero">🐟</div>
+        <h1>Witaj na Giełdowej Rafie!</h1>
+        <div class="speech">
+          <img src="assets/images/makrel.png" alt="">
+          <p>Jestem Makrel. Dostajesz ode mnie <b>{{ store.season()?.startingCash ?? 10000 | compact }} 🐚 muszelek</b>.
+            Kupuj akcje podwodnych spółek i pomnóż muszelki bardziej niż inne ryby!</p>
+        </div>
+      }
+
+      @case ('season') {
+        <div class="hero">📅</div>
+        <h1>Tygodniowe cykle</h1>
+        <ul class="points">
+          <li>Gra toczy się w <b>cyklach inwestowania</b>. Każdy trwa tydzień, a po nim jest <b>{{ store.season()?.breakHours ?? 24 }} h przerwy</b> - giełda jest wtedy zamknięta, a ranking zamrożony.</li>
+          <li>Giełda otwiera się w ustalonym dniu@if (store.season(); as s) { — najbliższe/obecne otwarcie: <b>{{ s.startIso | dateTime }}</b>}.</li>
+          <li>Możesz <b>dołączyć w trakcie</b> cyklu - startujesz z tą samą kwotą co wszyscy.</li>
+          <li>Na koniec liczy się <b>stopa zwrotu</b>: o ile % urósł Twój portfel.</li>
+        </ul>
+        <p class="note">{{ seasonText() }}</p>
+      }
+
+      @case ('types') {
+        <div class="hero">🐠</div>
+        <h1>Sześć typów spółek</h1>
+        <p class="lead">Każda spółka zachowuje się inaczej. Typ zobaczysz przy nazwie.</p>
+        <div class="types">
+          @for (t of store.companyTypes(); track t.type) {
+            <div class="type duo-card">
+              <span class="t-emoji">{{ t.emoji }}</span>
+              <div>
+                <strong>{{ t.label }} <small>· C/Z ~{{ t.fairPe }}</small></strong>
+                <p>{{ t.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      @case ('indicators') {
+        <div class="hero">📊</div>
+        <h1>Trzy wskaźniki</h1>
+        <div class="ind duo-card">
+          <strong>💼 Zysk</strong>
+          <p>Ile firma zarabia w ciągu cyklu (i na jedną akcję). Szybko rosnące firmy zwiększają zysk z dnia na dzień - a za nimi rośnie kurs.</p>
+        </div>
+        <div class="ind duo-card">
+          <strong>💰 Dywidenda</strong>
+          <p>Część zysku, którą firma wypłaca akcjonariuszom. Np. 5% oznacza, że przez cały cykl dostaniesz 5% wartości akcji w muszelkach.</p>
+        </div>
+        <div class="ind duo-card">
+          <strong>⚖️ C/Z (cena / zysk, P/E)</strong>
+          <p>Ile płacisz za 1 🐚 zysku. Cena 100, zysk 5 na akcję → C/Z = 20.
+            Kurs z czasem dąży do <b>zysk × normalne C/Z dla typu</b> - więc spółka „droga” raczej spadnie, a „tania” urośnie.</p>
+        </div>
+      }
+
+      @case ('news') {
+        <div class="hero">🔔</div>
+        <h1>Wieści z rafy</h1>
+        <ul class="points">
+          <li>Co chwilę pojawia się news. Dzwonek 🔔 u góry pokazuje, ile nowych czeka w zakładce <b>Wieści</b>.</li>
+          <li>Newsy o <b>wynikach</b> zmieniają zysk firmy - kurs przesuwa się na stałe.</li>
+          <li><b>Plotki i emocje</b> tylko szarpią kursem - potem często wraca.</li>
+          <li>Czy news był dobry, zobaczysz dopiero, gdy rynek go przetrawi (1–2 min). Wcześniej musisz ocenić sam!</li>
+        </ul>
+      }
+
+      @case ('trading') {
+        <div class="hero">🛒</div>
+        <h1>Kupno i sprzedaż</h1>
+        <ul class="points">
+          <li>Wejdź w spółkę, wybierz ilość i kliknij <b>KUP</b> albo <b>SPRZEDAJ</b>.</li>
+          <li>Każda transakcja kosztuje prowizję <b>{{ store.season()?.feePct ?? 0.2 }}%</b> (min. {{ store.season()?.feeMin ?? 1 }} 🐚). Częste kupowanie i sprzedawanie zjada zysk!</li>
+          <li>Kupiłeś drożej, niż sprzedałeś? To strata. Patrz na średnią cenę w karcie „Twoje akcje”.</li>
+        </ul>
+      }
+
+      @case ('dividends') {
+        <div class="hero">💰</div>
+        <h1>Dywidendy</h1>
+        <div class="speech">
+          <img src="assets/images/makrel.png" alt="">
+          <p>Spółki dywidendowe wypłacają ratę <b>{{ store.season()?.dividendPayouts ?? 7 }} razy w cyklu</b> - każdemu, kto ma ich akcje w momencie wypłaty.
+            To pewne muszelki, nawet gdy kurs stoi w miejscu. 🐢 i 🛡️ płacą najwięcej.</p>
+        </div>
+      }
+
+      @case ('xp') {
+        <div class="hero">⭐</div>
+        <h1>XP, passa i ranking</h1>
+        <div class="xp-list">
+          <div><span>Każda transakcja</span><b>+5 XP</b></div>
+          <div><span>Pierwsza transakcja dnia 🔥</span><b>+10 XP</b></div>
+          <div><span>Trafna reakcja na news (do 3 min)</span><b>+25 XP</b></div>
+          <div><span>Sprzedaż z zyskiem</span><b>do +30 XP</b></div>
+        </div>
+        <p class="note">Trafna reakcja = kupno po dobrym newsie albo sprzedaż po złym. Ranking w zakładce Portfel pokazuje ryby z <b>najlepszą stopą zwrotu</b> w cyklu.</p>
+      }
+
+      @case ('quiz') {
+        <div class="hero">🧠</div>
+        <h1>Sprawdź się!</h1>
+        @for (q of quiz; track q.question; let qi = $index) {
+          <div class="question duo-card">
+            <p class="q">{{ q.question }}</p>
+            <div class="options">
+              @for (o of q.options; track o.text; let oi = $index) {
+                <button class="option"
+                        [class.picked]="answers()[qi] === oi"
+                        [class.correct]="answers()[qi] !== null && o.correct"
+                        [class.wrong]="answers()[qi] === oi && !o.correct"
+                        [disabled]="answers()[qi] !== null"
+                        (click)="answer(qi, oi)">{{ o.text }}</button>
+              }
+            </div>
+            @if (answers()[qi] !== null) {
+              <p class="explain" [class.ok]="q.options[answers()[qi]!].correct">
+                {{ q.options[answers()[qi]!].correct ? '✅ Dobrze! ' : '❌ Nie tym razem. ' }}{{ q.options[answers()[qi]!].explain }}
+              </p>
+            }
+          </div>
+        }
+      }
+
+      @case ('done') {
+        <div class="hero big">🏆</div>
+        <h1>Gotowe, inwestorze!</h1>
+        <div class="speech">
+          <img src="assets/images/makrel.png" alt="">
+          <p>Patrz na typ spółki i jej wskaźniki, reaguj na wieści i nie przesadzaj z liczbą transakcji. Powodzenia na rafie!</p>
+        </div>
+      }
+    }
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="footer">
+  @if (step() === 'done') {
+    <button class="duo-btn ghost" (click)="restart()">Od nowa</button>
+    <button class="duo-btn" (click)="finish()">Do giełdy</button>
+  } @else {
+    <button class="duo-btn ghost" (click)="back()" [disabled]="index() === 0">Wstecz</button>
+    <button class="duo-btn" (click)="next()" [disabled]="step() === 'quiz' && !quizDone()">Dalej</button>
+  }
+  </div>
+</ion-footer>

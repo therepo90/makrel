@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  // Lokalny backend (makrel-be, `npm start`). Z emulatora Androida: http://10.0.2.2:3000/api
+  apiUrl: 'http://localhost:3000/api',
 };
 
 /*

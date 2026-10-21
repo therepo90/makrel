@@ -1,17 +1,137 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+<ion-header>
+  <ion-toolbar class="mk-toolbar">
+    <app-hud></app-hud>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="page-padding">
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+    <div class="segments">
+      <button [class.active]="segment() === 'portfolio'" (click)="selectSegment('portfolio')">💼 Portfel</button>
+      <button [class.active]="segment() === 'ranking'" (click)="selectSegment('ranking')">🏆 Ranking</button>
+    </div>
+
+    @if (segment() === 'portfolio') {
+      @if (store.me(); as me) {
+
+        <!-- POZIOM -->
+        <section class="level duo-card">
+          <div class="level-text">
+            <div class="level-head">
+              <h2>Poziom {{ me.level }}</h2>
+              <button class="edit" (click)="editNickname()" aria-label="Zmień ksywkę">
+                {{ me.nickname }} <ion-icon name="pencil"></ion-icon>
+              </button>
+            </div>
+            <span class="title">{{ me.levelTitle }}</span>
+            <div class="bar"><div class="fill" [style.width.%]="levelProgress()"></div></div>
+            <span class="xp">{{ me.xp }} / {{ me.nextLevelXp }} XP</span>
+          </div>
+          <div class="badge">🐟</div>
+        </section>
+
+        <!-- STATYSTYKI -->
+        <section class="stats duo-card">
+          <div><b>🔥 {{ me.streak }}</b><span>Dni z rzędu</span></div>
+          <div><b>⭐ {{ me.xp }}</b><span>XP</span></div>
+          <div><b>🔁 {{ me.tradesCount }}</b><span>Transakcje</span></div>
+        </section>
+
+        <!-- STOPA ZWROTU -->
+        <section class="value duo-card" [class.loss]="me.returnPct < 0">
+          <span class="label">Stopa zwrotu · cykl {{ me.seasonNumber }}</span>
+          <div class="total">{{ me.returnPct | pct }}</div>
+          <span class="chip" [class.up]="me.profit > 0" [class.down]="me.profit < 0">
+            {{ me.profit >= 0 ? '+' : '' }}{{ me.profit | shells }} 🐚 od startu ({{ me.startingCash | compact }} 🐚)
+          </span>
+          <div class="split">
+            <div><span>Portfel</span><b>{{ me.totalValue | shells }}</b></div>
+            <div><span>Gotówka</span><b>{{ me.cash | shells }}</b></div>
+            <div><span>Akcje</span><b>{{ me.positionsValue | shells }}</b></div>
+            <div><span>Dywidendy</span><b class="up-text">+{{ me.dividendsReceived | shells }}</b></div>
+            <div><span>Prowizje</span><b class="down-text">−{{ me.feesPaid | shells }}</b></div>
+          </div>
+        </section>
+
+        <!-- AKCJE -->
+        <h2 class="section-title">Twoje akcje</h2>
+        @if (!store.positions().length) {
+          <div class="empty-state duo-card">
+            <p>Nie masz jeszcze akcji. Zajrzyj na giełdę i kup pierwszą spółkę!</p>
+            <a class="duo-btn small go" routerLink="/tabs/tab2">Do giełdy</a>
+          </div>
+        }
+        <div class="list">
+          @for (p of store.positions(); track p.ticker) {
+            <a class="row duo-card" [routerLink]="['/company', p.ticker]">
+              <span class="emoji-bubble">{{ p.emoji }}</span>
+              <div class="main">
+                <strong>{{ p.name }}</strong>
+                <span>{{ p.quantity }} szt. · śr. {{ p.avgPrice | shells }}@if (p.dividendPerPayout > 0) { · 💰 {{ p.dividendPerPayout | shells }}/wypłatę }</span>
+              </div>
+              <div class="right">
+                <strong>{{ p.value | shells }}</strong>
+                <span class="chip" [class.up]="p.profit > 0" [class.down]="p.profit < 0">{{ p.profitPct | pct }}</span>
+              </div>
+            </a>
+          }
+        </div>
+
+        <!-- HISTORIA -->
+        @if (store.recentTrades().length) {
+          <h2 class="section-title">Ostatnie transakcje</h2>
+          <div class="list">
+            @for (t of store.recentTrades(); track t.id) {
+              <div class="row trade duo-card">
+                <span class="side" [class.buy]="t.side === 'BUY'">{{ t.side === 'BUY' ? 'KUP' : 'SPRZ' }}</span>
+                <div class="main">
+                  <strong>{{ t.emoji }} {{ t.quantity }} × {{ t.ticker }}</strong>
+                  <span>po {{ t.price | shells }} · prowizja {{ t.fee | shells }} · {{ t.dateIso | timeAgo }}</span>
+                </div>
+                <div class="right">
+                  @if (t.realizedProfit !== null) {
+                    <strong [class.up-text]="t.realizedProfit >= 0" [class.down-text]="t.realizedProfit < 0">
+                      {{ t.realizedProfit >= 0 ? '+' : '' }}{{ t.realizedProfit | shells }}
+                    </strong>
+                  } @else {
+                    <strong>{{ t.total | shells }}</strong>
+                  }
+                  <span class="chip gold">+{{ t.xpGained }} XP</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      } @else {
+        <div class="empty-state">
+          <img src="assets/images/fishes.png" alt="">
+          <p>{{ store.online() ? 'Wczytujemy portfel…' : 'Brak połączenia z giełdą 🫧' }}</p>
+        </div>
+      }
+    } @else {
+
+      <!-- RANKING -->
+      <h2 class="section-title">
+        Najlepsza stopa zwrotu
+        <small>Cykl {{ leaderboard()?.season?.number ?? store.season()?.number ?? 1 }} · {{ seasonEnds() }} · każdy startuje z {{ store.season()?.startingCash ?? 10000 | compact }} 🐚</small>
+      </h2>
+      <div class="list">
+        @for (e of leaderboard()?.entries ?? []; track e.rank) {
+          <div class="row rank duo-card" [class.me]="e.isMe">
+            <span class="medal">{{ medal(e.rank) }}</span>
+            <div class="main">
+              <strong>{{ e.nickname }} @if (e.isMe) { <em>(Ty)</em> }</strong>
+              <span>Poziom {{ e.level }} · {{ e.totalValue | compact }} 🐚</span>
+            </div>
+            <div class="right">
+              <strong [class.up-text]="e.returnPct > 0" [class.down-text]="e.returnPct < 0">{{ e.returnPct | pct }}</strong>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state"><p>Liczymy muszelki…</p></div>
+        }
+      </div>
+    }
+  </div>
 </ion-content>

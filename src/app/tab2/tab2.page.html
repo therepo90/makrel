@@ -1,17 +1,96 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+<ion-header>
+  <ion-toolbar class="mk-toolbar">
+    <app-hud></app-hud>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <div class="page-padding">
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+    <app-season-banner></app-season-banner>
+
+    @if (!store.tutorialDone()) {
+      <a class="tutorial-cta duo-card" routerLink="/tabs/tutorial">
+        <img src="assets/images/makrel.png" alt="">
+        <div>
+          <strong>Pierwszy raz na rafie?</strong>
+          <span>Zobacz w 2 minuty, jak grać →</span>
+        </div>
+      </a>
+    }
+
+    <h2 class="section-title">
+      Giełdowa Rafa
+      <small>Kursy na żywo · zmiana z ostatnich 5 minut</small>
+    </h2>
+
+    <div class="filters">
+      <button class="filter" [class.active]="filter() === 'all'" (click)="filter.set('all')">Wszystkie</button>
+      <button class="filter" [class.active]="filter() === 'mine'" (click)="filter.set('mine')">🐟 Moje</button>
+    </div>
+
+    <!-- MOJE: stopa zwrotu od początku cyklu -->
+    @if (filter() === 'mine') {
+      @if (store.me(); as me) {
+        <section class="returns duo-card" [class.loss]="me.returnPct < 0">
+          <span class="label">Twoja stopa zwrotu · cykl {{ me.seasonNumber }}</span>
+          <div class="big">{{ me.returnPct | pct }}</div>
+          <span class="sub">
+            {{ me.profit >= 0 ? '+' : '' }}{{ me.profit | shells }} 🐚 · portfel {{ me.totalValue | shells }} 🐚
+          </span>
+          <div class="split">
+            <div><span>Start</span><b>{{ me.startingCash | shells }}</b></div>
+            <div><span>Dywidendy</span><b class="up-text">+{{ me.dividendsReceived | shells }}</b></div>
+            <div><span>Prowizje</span><b class="down-text">−{{ me.feesPaid | shells }}</b></div>
+          </div>
+        </section>
+      }
+    }
+
+    @if (!store.companies().length) {
+      <div class="empty-state">
+        <img src="assets/images/fishes.png" alt="">
+        <p>{{ store.online() ? 'Ładujemy kursy z rafy…' : 'Brak połączenia z giełdą. Odpal backend 🐟' }}</p>
+      </div>
+    } @else if (!companies().length) {
+      <div class="empty-state">
+        <p>Nie masz jeszcze żadnych akcji. Wybierz spółkę i kup pierwsze!</p>
+      </div>
+    }
+
+    <div class="list">
+      @for (c of companies(); track c.ticker) {
+        <a class="company duo-card" [routerLink]="['/company', c.ticker]">
+          <span class="emoji-bubble">{{ c.emoji }}</span>
+
+          <div class="main">
+            <div class="name">{{ c.name }}</div>
+            <div class="meta">
+              <span class="ticker">{{ c.ticker }}</span>
+              <span class="type">{{ c.typeEmoji }} {{ c.typeLabel }}</span>
+            </div>
+            <div class="indicators">
+              @if (c.indicators.pe !== null) {
+                <span class="chip" [class]="valuationLabel(c.indicators.valuation).cls">C/Z {{ c.indicators.pe | shells }}</span>
+              } @else {
+                <span class="chip gold">strata</span>
+              }
+              @if (c.indicators.dividendYieldPct > 0) {
+                <span class="chip ocean">dyw. {{ c.indicators.dividendYieldPct | shells }}%</span>
+              }
+              @if (store.positionsByTicker().get(c.ticker); as pos) {
+                <span class="chip owned">masz {{ pos.quantity }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="right">
+            <strong>{{ c.price | shells }}</strong>
+            <span class="chip" [class.up]="c.changePct > 0" [class.down]="c.changePct < 0">{{ c.changePct | pct }}</span>
+            <app-sparkline [values]="c.sparkline"></app-sparkline>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
 </ion-content>

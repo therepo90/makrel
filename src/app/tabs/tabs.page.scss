@@ -1,1 +1,31 @@
+ion-tab-bar {
+  --border: 2px solid var(--mk-line);
+  height: 64px;
+}
 
+ion-tab-button {
+  position: relative;
+  font-weight: 800;
+
+  ion-label {
+    font-size: 11px;
+  }
+}
+
+.tab-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+// kropka "nowe" przy samouczku, dopóki gracz go nie przejdzie
+.new-dot {
+  position: absolute;
+  top: 8px;
+  right: calc(50% - 18px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mk-red);
+  border: 2px solid #fff;
+}

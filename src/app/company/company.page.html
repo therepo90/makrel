@@ -1,0 +1,177 @@
+<ion-header>
+  <ion-toolbar class="mk-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab2" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ detail()?.emoji ?? '🐟' }} {{ detail()?.name ?? ticker }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-padding">
+    @if (notFound()) {
+      <div class="empty-state">
+        <img src="assets/images/closed.png" alt="">
+        <p>Nie ma takiej spółki na rafie.</p>
+      </div>
+    } @else if (detail(); as d) {
+
+      <!-- KURS -->
+      <section class="hero duo-card">
+        <div class="hero-top">
+          <span class="emoji-bubble big">{{ d.emoji }}</span>
+          <div>
+            <div class="ticker">{{ d.ticker }} · {{ d.sector }}</div>
+            <div class="price">{{ d.price | shells }} <span>🐚</span></div>
+            <span class="chip" [class.up]="rangeChangePct() > 0" [class.down]="rangeChangePct() < 0">
+              {{ rangeChangePct() | pct }} · {{ rangeLabel() }}
+            </span>
+          </div>
+        </div>
+
+        <app-price-chart [points]="d.history" [events]="d.events"></app-price-chart>
+
+        <div class="ranges">
+          @for (r of ranges; track r.points) {
+            <button class="range" [class.active]="range() === r.points" (click)="range.set(r.points)">{{ r.label }}</button>
+          }
+        </div>
+      </section>
+
+      <!-- TWOJE AKCJE -->
+      @if (d.position; as pos) {
+        <section class="position duo-card">
+          <h3>Twoje akcje</h3>
+          <div class="stats">
+            <div><span>Ilość</span><b>{{ pos.quantity }}</b></div>
+            <div><span>Śr. cena</span><b>{{ pos.avgPrice | shells }}</b></div>
+            <div><span>Wartość</span><b>{{ pos.value | shells }}</b></div>
+            <div>
+              <span>Wynik</span>
+              <b [class.up-text]="pos.profit >= 0" [class.down-text]="pos.profit < 0">{{ pos.profitPct | pct }}</b>
+            </div>
+          </div>
+          @if (pos.dividendPerPayout > 0) {
+            <p class="div-note">💰 Z każdej wypłaty dywidendy dostaniesz ok. <b>{{ pos.dividendPerPayout | shells }} 🐚</b></p>
+          }
+        </section>
+      }
+
+      <!-- WSKAŹNIKI -->
+      <section class="indicators duo-card">
+        <div class="ind-head">
+          <h3>Wskaźniki</h3>
+          @if (valuation(); as v) {
+            <span class="chip" [class]="v.cls">{{ v.text }}</span>
+          }
+        </div>
+        <div class="tiles">
+          <div class="tile">
+            <span class="t-label">Zysk roczny</span>
+            <b [class.down-text]="d.indicators.profitMln < 0">{{ d.indicators.profitMln | compact }} mln</b>
+            <small>
+              {{ d.indicators.eps | shells }} 🐚 / akcję
+              @if (d.indicators.profitGrowthPct > 0) { · +{{ d.indicators.profitGrowthPct | compact }}% w cyklu }
+            </small>
+          </div>
+          <div class="tile">
+            <span class="t-label">Dywidenda</span>
+            @if (d.indicators.dividendPerShare > 0) {
+              <b>{{ d.indicators.dividendYieldPct | shells }}%</b>
+              <small>{{ d.indicators.dividendPerShare | shells }} 🐚 / akcję w cyklu</small>
+            } @else {
+              <b class="muted">brak</b>
+              <small>firma nie dzieli się zyskiem</small>
+            }
+          </div>
+          <div class="tile">
+            <span class="t-label">C/Z (P/E)</span>
+            @if (d.indicators.pe !== null) {
+              <b>{{ d.indicators.pe | shells }}</b>
+            } @else {
+              <b class="muted">—</b>
+            }
+            <small>norma dla typu ~{{ d.indicators.fairPe }}</small>
+          </div>
+        </div>
+        @if (valuation(); as v) {
+          <p class="hint">💡 {{ v.hint }}</p>
+        }
+      </section>
+
+      <!-- TYP SPÓŁKI -->
+      <section class="about duo-card">
+        <h3>{{ d.typeEmoji }} {{ d.typeLabel }}</h3>
+        @if (typeInfo(); as t) {
+          <p class="type-desc">{{ t.description }}</p>
+        }
+        <p class="company-desc">{{ d.description }}</p>
+      </section>
+
+      <!-- WIEŚCI -->
+      <h2 class="section-title">Wieści o spółce</h2>
+      @if (!d.events.length) {
+        <p class="no-news">Na razie cisza w głębinach. Obserwuj — newsy wpadają co chwilę.</p>
+      }
+      <div class="news">
+        @for (e of d.events; track e.id) {
+          <article class="news-item duo-card">
+            <div class="news-head">
+              <span>{{ e.isGlobal ? '🌊 Cała rafa' : '📰 ' + d.name }}</span>
+              <span>{{ e.dateIso | timeAgo }}</span>
+            </div>
+            <p>{{ e.message }}</p>
+            @if (eventStatus(e.effect); as s) {
+              <span class="chip" [class]="s.cls">
+                {{ s.text }}
+                @if (e.changePct !== null) { · {{ e.changePct | pct }} }
+              </span>
+            }
+            @if (e.resolved && kindLabels[e.kind]) {
+              <span class="kind">{{ kindLabels[e.kind] }}</span>
+            }
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <img src="assets/images/fishes.png" alt="">
+        <p>Nurkujemy po dane…</p>
+      </div>
+    }
+  </div>
+</ion-content>
+
+@if (detail(); as d) {
+  <ion-footer>
+    <div class="trade-panel">
+      @if (!open()) {
+        <p class="closed">🔒 Giełda zamknięta — handel ruszy z otwarciem cyklu.</p>
+      }
+      <div class="qty-row">
+        <button class="qty-btn" (click)="step(-1)" [disabled]="quantity() <= 1" aria-label="Mniej">−</button>
+        <input class="qty-input" type="number" inputmode="numeric" min="1"
+               [value]="quantity()" (change)="onQuantityInput($event)" aria-label="Liczba akcji">
+        <button class="qty-btn" (click)="step(1)" aria-label="Więcej">+</button>
+
+        <div class="quick">
+          <button class="chip" (click)="setQuantity(10)">10</button>
+          <button class="chip" (click)="setQuantity(maxBuy())" [disabled]="maxBuy() < 1">Max</button>
+          @if (owned() > 0) {
+            <button class="chip ocean" (click)="setQuantity(owned())">Wszystkie</button>
+          }
+        </div>
+      </div>
+
+      <div class="cost">
+        <span>{{ value() | shells }} + prow. <b>{{ fee() | shells }}</b> 🐚</span>
+        <span>Masz <b>{{ cash() | compact }} 🐚</b> · {{ owned() }} szt.</span>
+      </div>
+
+      <div class="actions">
+        <button class="duo-btn red" [disabled]="!canSell()" (click)="trade('SELL')">Sprzedaj</button>
+        <button class="duo-btn" [disabled]="!canBuy()" (click)="trade('BUY')">Kup</button>
+      </div>
+    </div>
+  </ion-footer>
+}

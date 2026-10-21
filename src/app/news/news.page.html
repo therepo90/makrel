@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar class="mk-toolbar">
+    <app-hud></app-hud>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-padding">
+    <div class="intro duo-card">
+      <img src="assets/images/makrel.png" alt="" class="mascot">
+      <p>
+        Czytaj wieści i reaguj szybko! <b>Kupuj po dobrych</b>, <b>sprzedawaj po złych</b>.
+        Uważaj na plotki - zmieniają tylko emocje, a nie zyski firmy.
+      </p>
+    </div>
+
+    <h2 class="section-title">Wieści z rafy</h2>
+
+    @if (!store.events().length) {
+      <div class="empty-state">
+        <img src="assets/images/fishes.png" alt="">
+        <p>Cisza w głębinach. Pierwsze newsy wpadną za chwilę…</p>
+      </div>
+    }
+
+    <div class="list">
+      @for (e of store.events(); track e.id) {
+        <a class="item duo-card" [class.global]="e.isGlobal" [class.pending]="!e.resolved"
+           [routerLink]="e.ticker ? ['/company', e.ticker] : ['/tabs/tab2']">
+          <span class="emoji-bubble">{{ e.emoji }}</span>
+          <div class="body">
+            <div class="head">
+              <span class="company">{{ e.companyName }}</span>
+              <span class="time">{{ e.dateIso | timeAgo }}</span>
+            </div>
+            <p>{{ e.message }}</p>
+            @if (e.kind === 'PAYOUT') {
+              <span class="chip gold">💰 Wypłata dla akcjonariuszy</span>
+            } @else {
+              @if (status(e.effect); as s) {
+                <span class="chip" [class]="s.cls">
+                  {{ s.text }}
+                  @if (e.changePct !== null) { · {{ e.changePct | pct }} }
+                </span>
+              }
+              @if (e.resolved && kindLabels[e.kind]) {
+                <span class="kind">{{ kindLabels[e.kind] }}</span>
+              }
+            }
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</ion-content>
