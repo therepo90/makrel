@@ -30,7 +30,7 @@ export class TutorialPage {
 
   readonly quiz: QuizQuestion[] = [
     {
-      question: 'Wolno rosnąca spółka (norma C/Z ~11) ma teraz C/Z = 30. Co to znaczy?',
+      question: 'Spółka typu Slow Grower (norma C/Z ~11) ma teraz C/Z = 30. Co to znaczy?',
       options: [
         { text: 'Jest droga', correct: true, explain: 'C/Z prawie 3× wyższe niż zwykle dla tego typu - kurs raczej będzie ciągnął w dół.' },
         { text: 'Jest tania', correct: false, explain: 'Odwrotnie! Tania byłaby, gdyby C/Z było niższe niż norma.' },

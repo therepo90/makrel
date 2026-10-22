@@ -117,7 +117,7 @@
         @for (e of d.events; track e.id) {
           <article class="news-item duo-card">
             <div class="news-head">
-              <span>{{ e.isGlobal ? '🌊 Cała rafa' : '📰 ' + d.name }}</span>
+              <span>{{ e.isGlobal ? e.emoji + ' Cały rynek' : '📰 ' + d.name }}</span>
               <span>{{ e.dateIso | timeAgo }}</span>
             </div>
             <p>{{ e.message }}</p>
