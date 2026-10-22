@@ -7,6 +7,7 @@ import { GameStore } from '../core/game.store';
 import { Leaderboard } from '../core/models';
 import { CompactPipe, PctPipe, ShellsPipe, TimeAgoPipe, formatDuration } from '../core/format';
 import { HudComponent } from '../shared/hud/hud.component';
+import { StreakFlameComponent } from '../shared/streak-flame/streak-flame.component';
 
 type Segment = 'portfolio' | 'ranking';
 
@@ -15,7 +16,7 @@ type Segment = 'portfolio' | 'ranking';
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss'],
-  imports: [IonHeader, IonToolbar, IonContent, IonIcon, RouterLink, HudComponent, ShellsPipe, PctPipe, CompactPipe, TimeAgoPipe],
+  imports: [IonHeader, IonToolbar, IonContent, IonIcon, RouterLink, HudComponent, StreakFlameComponent, ShellsPipe, PctPipe, CompactPipe, TimeAgoPipe],
 })
 export class Tab3Page {
   readonly store = inject(GameStore);

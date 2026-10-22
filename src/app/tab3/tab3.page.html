@@ -33,7 +33,7 @@
 
         <!-- STATYSTYKI -->
         <section class="stats duo-card">
-          <div><b>🔥 {{ me.streak }}</b><span>Dni z rzędu</span></div>
+          <div><b><app-streak-flame [active]="me.streak > 0" [size]="20" /> {{ me.streak }}</b><span>Dni z rzędu</span></div>
           <div><b>⭐ {{ me.xp }}</b><span>XP</span></div>
           <div><b>🔁 {{ me.tradesCount }}</b><span>Transakcje</span></div>
         </section>

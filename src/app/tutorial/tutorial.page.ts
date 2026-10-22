@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { IonContent, IonFooter, IonHeader, IonToolbar } from '@ionic/angular/standalone';
 import { GameStore } from '../core/game.store';
 import { CompactPipe, DateTimePipe, formatDuration } from '../core/format';
+import { StreakFlameComponent } from '../shared/streak-flame/streak-flame.component';
 
 interface QuizQuestion {
   question: string;
@@ -17,7 +18,7 @@ type StepId = typeof STEP_IDS[number];
   selector: 'app-tutorial',
   templateUrl: 'tutorial.page.html',
   styleUrls: ['tutorial.page.scss'],
-  imports: [IonHeader, IonToolbar, IonContent, IonFooter, CompactPipe, DateTimePipe],
+  imports: [IonHeader, IonToolbar, IonContent, IonFooter, CompactPipe, DateTimePipe, StreakFlameComponent],
 })
 export class TutorialPage {
   readonly store = inject(GameStore);

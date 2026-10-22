@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { IonIcon } from '@ionic/angular/standalone';
 import { GameStore } from '../../core/game.store';
 import { CompactPipe } from '../../core/format';
+import { StreakFlameComponent } from '../streak-flame/streak-flame.component';
 
 // Górny pasek gracza: avatar, poziom, muszelki, passa i licznik nowych wieści.
 @Component({
   selector: 'app-hud',
-  imports: [RouterLink, IonIcon, CompactPipe],
+  imports: [RouterLink, IonIcon, CompactPipe, StreakFlameComponent],
   template: `
     <div class="hud">
       <a class="profile" routerLink="/tabs/tab3">
@@ -25,7 +26,7 @@ import { CompactPipe } from '../../core/format';
           </span>
         }
         <span class="stat" title="Muszelki (gotówka)">🐚 {{ store.me()?.cash ?? 0 | compact }}</span>
-        <span class="stat" title="Passa dni z transakcją">🔥 {{ store.me()?.streak ?? 0 }}</span>
+        <span class="stat" title="Passa dni z transakcją"><app-streak-flame [active]="(store.me()?.streak ?? 0) > 0" /> {{ store.me()?.streak ?? 0 }}</span>
         <a class="stat bell" routerLink="/tabs/news" title="Nowe wieści"
            [class.has-news]="store.unreadCount() > 0" [class.ring]="!!store.newsFlash()">
           <span class="bell-icon">🔔</span>
