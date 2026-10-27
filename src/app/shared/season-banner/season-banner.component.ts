@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { GameStore } from '../../core/game.store';
 import { DateTimePipe, formatDuration } from '../../core/format';
 
-// Stan cyklu inwestowania: odliczanie do otwarcia / do końca tygodnia i do dywidend
+// Stan sezonu: odliczanie do otwarcia / do końca sezonu i do dywidend
 @Component({
   selector: 'app-season-banner',
   imports: [RouterLink, DateTimePipe],
@@ -27,13 +27,13 @@ import { DateTimePipe, formatDuration } from '../../core/format';
             <div class="row">
               <span class="icon">🌊</span>
               <div>
-                <strong>Cykl {{ v.season.number }} · dzień {{ v.day }} z {{ v.totalDays }}</strong>
+                <strong>Sezon {{ v.season.number }} · dzień {{ v.day }} z {{ v.totalDays }}</strong>
                 <span>Koniec za {{ remaining() }}@if (dividendIn(); as d) { · 💰 dywidendy za {{ d }} }</span>
               </div>
             </div>
             <div class="bar"><div class="fill" [style.width.%]="v.progressPct"></div></div>
             @if (v.nextStartIso) {
-              <span class="next">Następny cykl: {{ v.nextStartIso | dateTime }}</span>
+              <span class="next">Następny sezon: {{ v.nextStartIso | dateTime }}</span>
             }
           </section>
         }
@@ -42,11 +42,11 @@ import { DateTimePipe, formatDuration } from '../../core/format';
             <div class="row">
               <span class="icon">☕</span>
               <div>
-                <strong>Przerwa · następny cykl za {{ remaining() }}</strong>
+                <strong>Przerwa · następny sezon za {{ remaining() }}</strong>
                 <span>Start: {{ v.nextStartIso | dateTime }}</span>
               </div>
             </div>
-            <p>Cykl {{ v.season.number }} zakończony, giełda odpoczywa. Sprawdź ranking →</p>
+            <p>Sezon {{ v.season.number }} zakończony, giełda odpoczywa. Sprawdź ranking →</p>
           </a>
         }
         @default {
@@ -54,7 +54,7 @@ import { DateTimePipe, formatDuration } from '../../core/format';
             <div class="row">
               <span class="icon">🏁</span>
               <div>
-                <strong>Cykl {{ v.season.number }} zakończony</strong>
+                <strong>Sezon {{ v.season.number }} zakończony</strong>
                 <span>Zobacz, kto miał najlepszą stopę zwrotu →</span>
               </div>
             </div>

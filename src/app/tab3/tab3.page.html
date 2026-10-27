@@ -40,7 +40,7 @@
 
         <!-- STOPA ZWROTU -->
         <section class="value duo-card" [class.loss]="me.returnPct < 0">
-          <span class="label">Stopa zwrotu · cykl {{ me.seasonNumber }}</span>
+          <span class="label">Stopa zwrotu · sezon {{ me.seasonNumber }}</span>
           <div class="total">{{ me.returnPct | pct }}</div>
           <span class="chip" [class.up]="me.profit > 0" [class.down]="me.profit < 0">
             {{ me.profit >= 0 ? '+' : '' }}{{ me.profit | shells }} 🐚 od startu ({{ me.startingCash | compact }} 🐚)
@@ -114,7 +114,7 @@
       <!-- RANKING -->
       <h2 class="section-title">
         Najlepsza stopa zwrotu
-        <small>Cykl {{ leaderboard()?.season?.number ?? store.season()?.number ?? 1 }} · {{ seasonEnds() }} · każdy startuje z {{ store.season()?.startingCash ?? 10000 | compact }} 🐚</small>
+        <small>Sezon {{ leaderboard()?.season?.number ?? store.season()?.number ?? 1 }} · {{ seasonEnds() }} · każdy startuje z {{ store.season()?.startingCash ?? 10000 | compact }} 🐚</small>
       </h2>
       <div class="list">
         @for (e of leaderboard()?.entries ?? []; track e.rank) {

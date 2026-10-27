@@ -144,12 +144,14 @@ export interface Portfolio {
   recentTrades: Trade[];
 }
 
+// Reakcja na news jest oceniana dopiero, gdy news zostanie oceniony (>= 30 min) - przy transakcji verdict = PENDING
 export interface TradeReaction {
   eventId: string;
   message: string;
-  effect: EventEffect;
+  effect: EventEffect | null;
   kind: EventKind;
-  verdict: 'GOOD' | 'BAD' | 'NEUTRAL';
+  verdict: 'GOOD' | 'BAD' | 'NEUTRAL' | 'PENDING';
+  resolvesAtIso: string | null;
 }
 
 export interface TradeResult {

@@ -29,11 +29,11 @@
       <button class="filter" [class.active]="filter() === 'mine'" (click)="filter.set('mine')">🐟 Moje</button>
     </div>
 
-    <!-- MOJE: stopa zwrotu od początku cyklu -->
+    <!-- MOJE: stopa zwrotu od początku sezonu -->
     @if (filter() === 'mine') {
       @if (store.me(); as me) {
         <section class="returns duo-card" [class.loss]="me.returnPct < 0">
-          <span class="label">Twoja stopa zwrotu · cykl {{ me.seasonNumber }}</span>
+          <span class="label">Twoja stopa zwrotu · sezon {{ me.seasonNumber }}</span>
           <div class="big">{{ me.returnPct | pct }}</div>
           <span class="sub">
             {{ me.profit >= 0 ? '+' : '' }}{{ me.profit | shells }} 🐚 · portfel {{ me.totalValue | shells }} 🐚

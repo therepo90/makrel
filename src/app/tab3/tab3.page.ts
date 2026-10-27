@@ -72,7 +72,7 @@ export class Tab3Page {
     const v = this.store.seasonView();
     if (!v) return '';
     if (v.status === 'UPCOMING') return `start za ${formatDuration(v.remainingMs)}`;
-    if (v.status === 'FINISHED') return 'cykl zakończony';
+    if (v.status === 'FINISHED') return 'sezon zakończony';
     if (v.status === 'BREAK') return `zakończony · następny start za ${formatDuration(v.remainingMs)}`;
     return `koniec za ${formatDuration(v.remainingMs)}`;
   });

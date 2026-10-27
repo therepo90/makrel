@@ -51,10 +51,10 @@ export class TutorialPage {
   readonly seasonText = computed(() => {
     const v = this.store.seasonView();
     if (!v) return '';
-    if (v.status === 'UPCOMING') return `Najbliższy cykl startuje za ${formatDuration(v.remainingMs)}.`;
-    if (v.status === 'OPEN') return `Teraz trwa cykl ${v.season.number} - dzień ${v.day} z ${v.totalDays}. Możesz dołączyć od razu!`;
-    if (v.status === 'BREAK') return `Teraz jest przerwa. Następny cykl startuje za ${formatDuration(v.remainingMs)}.`;
-    return 'Ostatni cykl się zakończył - sprawdź ranking.';
+    if (v.status === 'UPCOMING') return `Najbliższy sezon startuje za ${formatDuration(v.remainingMs)}.`;
+    if (v.status === 'OPEN') return `Teraz trwa sezon ${v.season.number} - dzień ${v.day} z ${v.totalDays}. Możesz dołączyć od razu!`;
+    if (v.status === 'BREAK') return `Teraz jest przerwa. Następny sezon startuje za ${formatDuration(v.remainingMs)}.`;
+    return 'Ostatni sezon się zakończył - sprawdź ranking.';
   });
 
   ionViewWillEnter() {

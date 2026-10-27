@@ -24,11 +24,11 @@
 
       @case ('season') {
         <div class="hero">📅</div>
-        <h1>Tygodniowe cykle</h1>
+        <h1>Dwutygodniowe sezony</h1>
         <ul class="points">
-          <li>Gra toczy się w <b>cyklach inwestowania</b>. Każdy trwa tydzień, a po nim jest <b>{{ store.season()?.breakHours ?? 24 }} h przerwy</b> - giełda jest wtedy zamknięta, a ranking zamrożony.</li>
+          <li>Gra toczy się w <b>sezonach</b>. Każdy trwa <b>2 tygodnie</b>, a kolejny rusza od razu - giełda jest zawsze otwarta.</li>
           <li>Giełda otwiera się w ustalonym dniu@if (store.season(); as s) { — najbliższe/obecne otwarcie: <b>{{ s.startIso | dateTime }}</b>}.</li>
-          <li>Możesz <b>dołączyć w trakcie</b> cyklu - startujesz z tą samą kwotą co wszyscy.</li>
+          <li>Możesz <b>dołączyć w trakcie</b> sezonu - startujesz z tą samą kwotą co wszyscy.</li>
           <li>Na koniec liczy się <b>stopa zwrotu</b>: o ile % urósł Twój portfel.</li>
         </ul>
         <p class="note">{{ seasonText() }}</p>
@@ -56,16 +56,16 @@
         <h1>Trzy wskaźniki</h1>
         <div class="ind duo-card">
           <strong>💼 Zysk</strong>
-          <p>Ile firma zarabia w ciągu cyklu (i na jedną akcję). Fast Growery zwiększają zysk z dnia na dzień - a za nimi rośnie kurs.</p>
+          <p>Ile firma zarabia w ciągu sezonu (i na jedną akcję). Fast Growery zwiększają zysk z dnia na dzień - a za nimi rośnie kurs.</p>
         </div>
         <div class="ind duo-card">
           <strong>💰 Dywidenda</strong>
-          <p>Część zysku, którą firma wypłaca akcjonariuszom. Np. 5% oznacza, że przez cały cykl dostaniesz 5% wartości akcji w muszelkach.</p>
+          <p>Część zysku, którą firma wypłaca akcjonariuszom. Np. 5% oznacza, że przez cały sezon dostaniesz 5% wartości akcji w muszelkach.</p>
         </div>
         <div class="ind duo-card">
           <strong>⚖️ C/Z (cena / zysk, P/E)</strong>
           <p>Ile płacisz za 1 🐚 zysku. Cena 100, zysk 5 na akcję → C/Z = 20.
-            Kurs z czasem dąży do <b>zysk × normalne C/Z dla typu</b> - więc spółka „droga” raczej spadnie, a „tania” urośnie.</p>
+            Normalne C/Z dla typu to punkt odniesienia: spółka „droga” częściej dostaje złe newsy, a „tania” - dobre.</p>
         </div>
       }
 
@@ -75,9 +75,9 @@
         <ul class="points">
           <li>Co chwilę pojawia się news. Dzwonek 🔔 u góry pokazuje, ile nowych czeka w zakładce <b>Wieści</b>.</li>
           <li>Newsy o <b>wynikach</b> zmieniają zysk firmy - kurs przesuwa się na stałe.</li>
-          <li><b>Plotki i emocje</b> tylko szarpią kursem - potem często wraca.</li>
+          <li><b>Plotki i emocje</b> tylko szarpią kursem - kolejne newsy często to korygują.</li>
           <li>Newsy o <b>całym rynku</b> (hossa, krach, stopy procentowe) ruszają wszystkimi spółkami naraz - najmocniej Cyclicals i Fast Growerami. Po krachu fundamenty zostają, więc kursy z czasem odbijają.</li>
-          <li>Czy news był dobry, zobaczysz dopiero, gdy rynek go przetrawi (1–2 min). Wcześniej musisz ocenić sam!</li>
+          <li>Kurs rusza się tylko po newsach. Czy news był dobry, zobaczysz dopiero, gdy rynek go przetrawi (min. 30 min). Wcześniej musisz ocenić sam!</li>
         </ul>
       }
 
@@ -96,7 +96,7 @@
         <h1>Dywidendy</h1>
         <div class="speech">
           <img src="assets/images/makrel.png" alt="">
-          <p>Spółki dywidendowe wypłacają ratę <b>{{ store.season()?.dividendPayouts ?? 7 }} razy w cyklu</b> - każdemu, kto ma ich akcje w momencie wypłaty.
+          <p>Spółki dywidendowe wypłacają ratę <b>{{ store.season()?.dividendPayouts ?? 14 }} razy w sezonie</b> - każdemu, kto ma ich akcje w momencie wypłaty.
             To pewne muszelki, nawet gdy kurs stoi w miejscu. 🐢 i 🛡️ płacą najwięcej.</p>
         </div>
       }
@@ -107,10 +107,10 @@
         <div class="xp-list">
           <div><span>Każda transakcja</span><b>+5 XP</b></div>
           <div><span>Pierwsza transakcja dnia <app-streak-flame /></span><b>+10 XP</b></div>
-          <div><span>Trafna reakcja na news (do 3 min)</span><b>+25 XP</b></div>
+          <div><span>Trafna reakcja na news (do 10 min)</span><b>+25 XP</b></div>
           <div><span>Sprzedaż z zyskiem</span><b>do +30 XP</b></div>
         </div>
-        <p class="note">Trafna reakcja = kupno po dobrym newsie albo sprzedaż po złym. Ranking w zakładce Portfel pokazuje ryby z <b>najlepszą stopą zwrotu</b> w cyklu.</p>
+        <p class="note">Trafna reakcja = kupno po newsie, po którym kurs urósł, albo sprzedaż po takim, po którym spadł. XP dostaniesz, gdy news zostanie oceniony (po ok. 30 min). Ranking w zakładce Portfel pokazuje ryby z <b>najlepszą stopą zwrotu</b> w sezonie.</p>
       }
 
       @case ('quiz') {

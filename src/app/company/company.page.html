@@ -71,14 +71,14 @@
             <b [class.down-text]="d.indicators.profitMln < 0">{{ d.indicators.profitMln | compact }} mln</b>
             <small>
               {{ d.indicators.eps | shells }} 🐚 / akcję
-              @if (d.indicators.profitGrowthPct > 0) { · +{{ d.indicators.profitGrowthPct | compact }}% w cyklu }
+              @if (d.indicators.profitGrowthPct > 0) { · +{{ d.indicators.profitGrowthPct | compact }}% w sezonie }
             </small>
           </div>
           <div class="tile">
             <span class="t-label">Dywidenda</span>
             @if (d.indicators.dividendPerShare > 0) {
               <b>{{ d.indicators.dividendYieldPct | shells }}%</b>
-              <small>{{ d.indicators.dividendPerShare | shells }} 🐚 / akcję w cyklu</small>
+              <small>{{ d.indicators.dividendPerShare | shells }} 🐚 / akcję w sezonie</small>
             } @else {
               <b class="muted">brak</b>
               <small>firma nie dzieli się zyskiem</small>
@@ -146,7 +146,7 @@
   <ion-footer>
     <div class="trade-panel">
       @if (!open()) {
-        <p class="closed">🔒 Giełda zamknięta — handel ruszy z otwarciem cyklu.</p>
+        <p class="closed">🔒 Giełda zamknięta — handel ruszy z otwarciem sezonu.</p>
       }
       <div class="qty-row">
         <button class="qty-btn" (click)="step(-1)" [disabled]="quantity() <= 1" aria-label="Mniej">−</button>

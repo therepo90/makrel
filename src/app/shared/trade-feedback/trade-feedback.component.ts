@@ -1,11 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
 import { GameStore } from '../../core/game.store';
-import { ShellsPipe } from '../../core/format';
+import { DateTimePipe, ShellsPipe } from '../../core/format';
 
 // Pasek z oceną transakcji - jak "Dobrze!" / "Niepoprawnie" po odpowiedzi w Duolingo
 @Component({
   selector: 'app-trade-feedback',
-  imports: [ShellsPipe],
+  imports: [ShellsPipe, DateTimePipe],
   template: `
     @if (store.tradeFeedback(); as r) {
       <div class="backdrop" (click)="close()"></div>
@@ -26,6 +26,10 @@ import { ShellsPipe } from '../../core/format';
 
         @if (r.reaction; as reaction) {
           <p class="reaction">„{{ reaction.message }}”</p>
+          @if (reaction.verdict === 'PENDING') {
+            <p class="pending">⏳ Reakcja na news zapisana. Jeśli kurs pójdzie w Twoją stronę, dostaniesz XP
+              @if (reaction.resolvesAtIso) { ok. {{ reaction.resolvesAtIso | dateTime }}}.</p>
+          }
         }
 
         <ul class="xp">
@@ -105,6 +109,13 @@ import { ShellsPipe } from '../../core/format';
       opacity: 0.85;
     }
 
+    .pending {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--tone);
+    }
+
     .xp {
       list-style: none;
       margin: 12px 0 14px;
@@ -156,6 +167,8 @@ export class TradeFeedbackComponent {
     if (!r) return '';
     if (r.reaction) {
       switch (r.reaction.verdict) {
+        case 'PENDING':
+          return 'Reakcja na news! 🎯';
         case 'GOOD':
           return 'Świetna reakcja! 🎯';
         case 'BAD':

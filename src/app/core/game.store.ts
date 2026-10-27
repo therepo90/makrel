@@ -44,7 +44,7 @@ const writeStorage = (key: string, value: string) => {
 export interface SeasonView {
   season: Season;
   status: Season['status'];
-  // ms do otwarcia (UPCOMING), do końca cyklu (OPEN) albo do startu następnego (BREAK)
+  // ms do otwarcia (UPCOMING), do końca sezonu (OPEN) albo do startu następnego (BREAK)
   remainingMs: number;
   nextStartIso: string | null;
   day: number;
@@ -53,7 +53,7 @@ export interface SeasonView {
   nextDividendMs: number | null;
 }
 
-// Globalny stan gry: cykl, kursy, newsy, portfel. Odświeżany pollingiem z backendu.
+// Globalny stan gry: sezon, kursy, newsy, portfel. Odświeżany pollingiem z backendu.
 @Injectable({ providedIn: 'root' })
 export class GameStore {
   private api = inject(ApiService);
@@ -68,7 +68,7 @@ export class GameStore {
   readonly companyTypes = signal<CompanyTypeInfo[]>([]);
   readonly online = signal(true);
 
-  // Zegar zsynchronizowany z serwerem (do odliczania czasu cyklu)
+  // Zegar zsynchronizowany z serwerem (do odliczania czasu sezonu)
   private clockOffset = 0;
   readonly now = signal(Date.now());
 
@@ -169,7 +169,7 @@ export class GameStore {
       });
   }
 
-  // Gdy minie otwarcie / koniec cyklu / termin dywidendy - dociągnij świeży stan od razu
+  // Gdy minie otwarcie / koniec sezonu / termin dywidendy - dociągnij świeży stan od razu
   private refreshSeasonIfStale() {
     const season = this.season();
     if (!season) return;
